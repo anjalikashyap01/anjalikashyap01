@@ -18,60 +18,82 @@
 ![Total Commits](https://img.shields.io/badge/Total%20Commits-Loading-blue?style=for-the-badge&logo=github)
 <!-- COMMIT-COUNTER:END -->
 
-
 const fs = require("fs");
 
 const USERNAME = "anjalikashyap01";
 const README_PATH = "README.md";
 
 async function updateCommits() {
-    const url =
-        `https://api.github.com/search/commits?q=author:${USERNAME}&per_page=1`;
+    try {
+        // 1. Fetch commit count from GitHub
+        const url = `https://api.github.com/search/commits?q=author:${USERNAME}&per_page=1`;
 
-    const response = await fetch(url, {
-        headers: {
+        const headers = {
             Accept: "application/vnd.github+json",
-            Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
             "X-GitHub-Api-Version": "2022-11-28"
+        };
+
+        // Token is optional for public search, but useful for API rate limits.
+        if (process.env.GITHUB_TOKEN) {
+            headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
         }
-    });
 
-    if (!response.ok) {
-        throw new Error(`GitHub API error: ${response.status}`);
+        const response = await fetch(url, { headers });
+
+        if (!response.ok) {
+            const errorBody = await response.text();
+            throw new Error(
+                `GitHub API Error ${response.status}: ${errorBody}`
+            );
+        }
+
+        const data = await response.json();
+        const total = data.total_count;
+
+        if (typeof total !== "number") {
+            throw new Error("GitHub did not return a valid commit count.");
+        }
+
+        console.log("GitHub commit count:", total);
+
+        // 2. Read README
+        if (!fs.existsSync(README_PATH)) {
+            throw new Error("README.md not found in current directory.");
+        }
+
+        const readme = fs.readFileSync(README_PATH, "utf8");
+
+        const start = "<!-- COMMIT-COUNTER:START -->";
+        const end = "<!-- COMMIT-COUNTER:END -->";
+
+        const startIndex = readme.indexOf(start);
+        const endIndex = readme.indexOf(end);
+
+        if (startIndex === -1 || endIndex === -1 || endIndex < startIndex) {
+            throw new Error("Commit counter markers are missing or incorrectly ordered in README.md.");
+        }
+
+        // 3. Generate badge
+        const badge = `![Total Commits](https://img.shields.io/badge/Total%20Commits-${total}-blue?style=for-the-badge&logo=github)`;
+
+        // 4. Replace content between markers
+        const updated =
+            readme.substring(0, startIndex + start.length) +
+            "\n" + badge + "\n" +
+            readme.substring(endIndex);
+
+        // 5. Save README
+        fs.writeFileSync(README_PATH, updated, "utf8");
+
+        console.log("README updated successfully!");
+
+    } catch (error) {
+        console.error("FAILED:", error.message);
+        process.exitCode = 1;
     }
-
-    const data = await response.json();
-    const total = data.total_count;
-
-    const start = "<!-- COMMIT-COUNTER:START -->";
-    const end = "<!-- COMMIT-COUNTER:END -->";
-
-    const readme = fs.readFileSync(README_PATH, "utf8");
-
-    const badge =
-        `![Total Commits](https://img.shields.io/badge/Total%20Commits-${total}-blue?style=for-the-badge&logo=github)`;
-
-    const updated = readme.replace(
-        new RegExp(
-            `${start}[\\s\\S]*?${end}`
-        ),
-        `${start}\n${badge}\n${end}`
-    );
-
-    if (updated === readme) {
-        throw new Error("Commit counter markers not found in README.");
-    }
-
-    fs.writeFileSync(README_PATH, updated);
-
-    console.log(`Updated total commits: ${total}`);
 }
 
-updateCommits().catch(error => {
-    console.error(error);
-    process.exit(1);
-});
-
+updateCommits();
 
 ### ✍️ Random Dev Quote
 ![](https://quotes-github-readme.vercel.app/api?type=vetical&theme=dark)
