@@ -19,6 +19,60 @@
 <!-- COMMIT-COUNTER:END -->
 
 
+const fs = require("fs");
+
+const USERNAME = "anjalikashyap01";
+const README_PATH = "README.md";
+
+async function updateCommits() {
+    const url =
+        `https://api.github.com/search/commits?q=author:${USERNAME}&per_page=1`;
+
+    const response = await fetch(url, {
+        headers: {
+            Accept: "application/vnd.github+json",
+            Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
+            "X-GitHub-Api-Version": "2022-11-28"
+        }
+    });
+
+    if (!response.ok) {
+        throw new Error(`GitHub API error: ${response.status}`);
+    }
+
+    const data = await response.json();
+    const total = data.total_count;
+
+    const start = "<!-- COMMIT-COUNTER:START -->";
+    const end = "<!-- COMMIT-COUNTER:END -->";
+
+    const readme = fs.readFileSync(README_PATH, "utf8");
+
+    const badge =
+        `![Total Commits](https://img.shields.io/badge/Total%20Commits-${total}-blue?style=for-the-badge&logo=github)`;
+
+    const updated = readme.replace(
+        new RegExp(
+            `${start}[\\s\\S]*?${end}`
+        ),
+        `${start}\n${badge}\n${end}`
+    );
+
+    if (updated === readme) {
+        throw new Error("Commit counter markers not found in README.");
+    }
+
+    fs.writeFileSync(README_PATH, updated);
+
+    console.log(`Updated total commits: ${total}`);
+}
+
+updateCommits().catch(error => {
+    console.error(error);
+    process.exit(1);
+});
+
+
 ### ✍️ Random Dev Quote
 ![](https://quotes-github-readme.vercel.app/api?type=vetical&theme=dark)
 
