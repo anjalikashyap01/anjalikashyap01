@@ -12,6 +12,13 @@
 ![](https://nirzak-streak-stats.vercel.app/?user=anjalikashyap01&theme=dark&hide_border=false)<br/>
 ![](https://github-readme-stats.vercel.app/api/top-langs/?username=anjalikashyap01&theme=dark&hide_border=false&include_all_commits=false&count_private=false&layout=compact)
 
+## 📈 My GitHub Commit Journey
+
+<!-- COMMIT-COUNTER:START -->
+![Total Commits](https://img.shields.io/badge/Total%20Commits-Loading-blue?style=for-the-badge&logo=github)
+<!-- COMMIT-COUNTER:END -->
+
+
 ### ✍️ Random Dev Quote
 ![](https://quotes-github-readme.vercel.app/api?type=vetical&theme=dark)
 
