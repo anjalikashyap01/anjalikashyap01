@@ -21,6 +21,7 @@ async function updateCommits() {
     }
 
     const data = await response.json();
+    const totalCommits = data.total_count;
 
     const commits = data.items.map(commit => {
         const repo = commit.repository.full_name;
@@ -54,6 +55,20 @@ async function updateCommits() {
 
     readme = readme.replace(regex, updatedSection);
 
+    const totalStart = "<!--START_SECTION:total_commits-->";
+const totalEnd = "<!--END_SECTION:total_commits-->";
+
+const totalSection = `${totalStart}\n**Total Commits: ${totalCommits}**\n${totalEnd}`;
+
+const totalRegex = new RegExp(
+    `${totalStart}[\\s\\S]*?${totalEnd}`
+);
+
+if (!totalRegex.test(readme)) {
+    throw new Error("Total commits section markers not found!");
+}
+
+readme = readme.replace(totalRegex, totalSection);
     fs.writeFileSync(README_PATH, readme);
 
     console.log("README updated successfully!");
