@@ -22,6 +22,12 @@
 ### ✍️ Random Dev Quote
 ![](https://quotes-github-readme.vercel.app/api?type=vetical&theme=dark)
 
+## 📊 Total Contributions
+
+<!--START_SECTION:total_commits-->
+**Total Commits: 0**
+<!--END_SECTION:total_commits-->
+
 
 ## 🕒 Latest GitHub Commits
 
