@@ -22,15 +22,6 @@
 ### ✍️ Random Dev Quote
 ![](https://quotes-github-readme.vercel.app/api?type=vetical&theme=dark)
 
-## 📊 Total Contributions
-
-<!--START_SECTION:total_commits-->
-**Total Commits: 211**
-<!--END_SECTION:total_commits-->
-
-
-
-
 
 ### 🔝 Top Contributed Repo
 ![](https://github-contributor-stats.vercel.app/api?username=anjalikashyap01&limit=5&theme=shades-of-purple&combine_all_yearly_contributions=true)
