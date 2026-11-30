@@ -25,13 +25,19 @@
 ## 📊 Total Contributions
 
 <!--START_SECTION:total_commits-->
-**Total Commits: 0**
+**Total Commits: 211**
 <!--END_SECTION:total_commits-->
 
 
 ## 🕒 Latest GitHub Commits
 
 <!--START_SECTION:recent_commits-->
+- **[Update README with total commit count](https://github.com/anjalikashyap01/anjalikashyap01/commit/554c28a7ddf6515d23d9af7687a21dc31b63daa3)**  
+  `anjalikashyap01/anjalikashyap01` · 30/11/2026
+
+- **[Update README with total contributions section](https://github.com/anjalikashyap01/anjalikashyap01/commit/f6420973abc7b8f4736493c570d6229b10c55316)**  
+  `anjalikashyap01/anjalikashyap01` · 30/11/2026
+
 - **[Add GitHub Actions workflow to update commits](https://github.com/anjalikashyap01/anjalikashyap01/commit/a157f02fed29277ac2ddb6a4eae63e32cafd3584)**  
   `anjalikashyap01/anjalikashyap01` · 30/11/2026
 
@@ -39,12 +45,6 @@
   `anjalikashyap01/anjalikashyap01` · 30/11/2026
 
 - **[Remove GitHub stats image](https://github.com/anjalikashyap01/anjalikashyap01/commit/ab1acbde8540ab8b13d0ec145881de3b38e5d72b)**  
-  `anjalikashyap01/anjalikashyap01` · 30/11/2026
-
-- **[Remove GitHub stats from README](https://github.com/anjalikashyap01/anjalikashyap01/commit/fe0cbbfd2910ceda6ef1beea6c3ccf9bdc4df1bf)**  
-  `anjalikashyap01/anjalikashyap01` · 30/11/2026
-
-- **[Refine GitHub Stats section in README](https://github.com/anjalikashyap01/anjalikashyap01/commit/98cd6085a8a8af487bfd6210e29100ac64398643)**  
   `anjalikashyap01/anjalikashyap01` · 30/11/2026
 <!--END_SECTION:recent_commits-->
 
