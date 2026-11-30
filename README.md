@@ -11,7 +11,7 @@
 
 # 📊 GitHub Stats:
 
-![](https://github-readme-stats.vercel.app/api?username=anjalikashyap01&theme=dark&hide_border=false&include_all_commits=false&count_private=false)
+
 
 ![](https://github-readme-streak-stats-eight.vercel.app/?user=anjalikashyap01&theme=dark)
 
