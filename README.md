@@ -22,13 +22,7 @@
 
 
 
-### 🔝 Top Contributed Repo
 
-[![Top Contributed Repo](https://github-contributor-stats.vercel.app/api?username=anjalikashyap01&limit=5&theme=shades-of-purple&combine_all_yearly_contributions=true)](https://github.com/anjalikashyap01)
-
----
-
-![Profile Views](https://komarev.com/ghpvc/?username=anjalikashyap01&label=Profile%20Views&color=blueviolet&style=flat)
 
 
 <!-- Proudly created with GPRM ( https://gprm.itsvg.in ) -->
